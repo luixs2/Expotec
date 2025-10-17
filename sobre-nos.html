@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sobre Nós - Do Café ao Futuro</title>
+    <style>
+        /* INÍCIO DOS ESTILOS GERAIS (Garantindo consistência com expotec.html) */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0efe9;
+            color: #4b3621;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(90deg, #a67c51, #6f4e37);
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+
+        nav a {
+            color: #f0d9b5;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px 60px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .intro h2 {
+            font-family: 'Georgia', serif;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            color: #6b4f32;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* ESTILOS ESPECÍFICOS PARA OS MEMBROS */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .member-card {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .member-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid #a67c52;
+        }
+
+        .member-card h3 {
+            font-family: 'Georgia', serif;
+            color: #6f4e37;
+            margin-bottom: 5px;
+        }
+
+        .member-card p {
+            font-size: 1rem;
+            color: #4b3621;
+        }
+
+        .member-card .role {
+            font-weight: bold;
+            color: #a67c52;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* RODAPÉ E MEDIA QUERIES */
+        footer {
+            background-color: #6f4e37;
+            color: #f0d9b5;
+            text-align: center;
+            padding: 15px 10px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+            border-radius: 0 0 12px 12px;
+        }
+
+        @media(max-width: 768px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Do Café ao Futuro</h1>
+        <nav>
+            <a href="expotec.html#intro">Início</a>
+            <a href="expotec.html#timeline">Linha do Tempo</a>
+            <a href="expotec.html#future">O Futuro</a>
+            <a href="#about">Sobre Nós</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro" id="about">
+            <h2>Nossa Equipe</h2>
+            <p>Somos um grupo de estudantes. Nosso objetivo com este site é
+                apresentar uma visão clara e objetiva da complexa trajetória econômica brasileira, desde seus ciclos
+                iniciais até os desafios e oportunidades do amanhã.</p>
+        </section>
+
+        <section class="team-grid">
+
+            <div class="member-card">
+                <img src="luis.jpg" alt="Foto do Membro 1" />
+                <h3>Luís Gustavo</h3>
+                <span class="role">Líder do Projeto e Desenvolvedor Web</span>
+                <p>Focado em programar o site.</p>
+            </div>
+
+            <div class="member-card">
+                <img src="Gabriel.jpg" alt="Foto do Membro 2" />
+                <h3>Gabriel Augusto</h3>
+                <span class="role">Web Designer</span>
+                <p>Responsável por fazer a parte visual</p>
+            </div>
+
+            <div class="member-card">
+                <img src="Davi.jpg" alt="Foto do Membro 3" />
+                <h3>Davi Frade</h3>
+                <span class="role">Publicitário</span>
+                <p>Especialista em pesquisa de mercado</p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2025 Do Café ao Futuro - Todos os direitos reservados
+    </footer>
+</body>
+
+</html>

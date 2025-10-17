@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Do Café ao Futuro - A Evolução da Economia Brasileira</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f0efe9;
+            color: #4b3621;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        header {
+            background: linear-gradient(90deg, #a67c51, #a67c52);
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            position: relative;
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 2.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 5px;
+        }
+
+        nav a {
+            color: #f0d9b5;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        /* --- ESTILO NOVO TOGGLE SWITCH --- */
+        .theme-switch-wrapper {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            z-index: 1001;
+            /* Garante que fique acima de outros elementos do header */
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 24px;
+            position: relative;
+            width: 48px;
+            cursor: pointer;
+            /* Adiciona cursor de ponteiro */
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #ccc;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            top: 0;
+            cursor: pointer;
+            position: absolute;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 3px;
+            content: "";
+            height: 18px;
+            left: 3px;
+            position: absolute;
+            transition: .4s;
+            width: 18px;
+            border-radius: 50%;
+            /* Ajuste para ícones de sol/lua */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>');
+            /* Ícone de Sol */
+            background-size: 100%;
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+
+        input:checked+.slider {
+            background-color: #a67c52;
+            /* Cor do toggle quando ativado (modo escuro) */
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(24px);
+            background-color: #f0efe9;
+            /* Cor do ícone da lua no modo escuro */
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>');
+            /* Ícone de Lua */
+        }
+
+        .dark-mode .slider {
+            background-color: #555555;
+            /* Fundo do slider no modo escuro */
+        }
+
+        .dark-mode .slider:before {
+            background-color: #f0efe9;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>');
+            /* Ícone de Lua */
+        }
+
+        .dark-mode input:checked+.slider {
+            background-color: #a67c52;
+            /* Cor do toggle quando ativado (modo escuro) no dark-mode */
+        }
+
+        .dark-mode input:checked+.slider:before {
+            transform: translateX(24px);
+            background-color: #f0efe9;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>');
+            /* Ícone de Lua */
+        }
+
+
+        main {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px 60px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .intro h2 {
+            font-family: 'Georgia', serif;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            color: #6b4f32;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .timeline {
+            position: relative;
+            margin: 60px 0;
+            padding: 0 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            background: #a67c52;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .event {
+            position: relative;
+            width: 45%;
+            background: #fff;
+            border-radius: 8px;
+            padding: 20px 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin: 30px 0;
+            z-index: 2;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .event-left {
+            left: 0;
+        }
+
+        .event-right {
+            left: 55%;
+        }
+
+        .event::after {
+            content: "";
+            position: absolute;
+            top: 25px;
+            width: 20px;
+            height: 20px;
+            background: #a67c52;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px #f0efe9;
+            z-index: 3;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .event-left::after {
+            right: -38px;
+        }
+
+        .event-right::after {
+            left: -38px;
+        }
+
+        .event time {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #6f4e37;
+            display: block;
+            margin-bottom: 8px;
+            font-family: 'Georgia', serif;
+            transition: color 0.3s;
+        }
+
+        .event h3 {
+            font-family: 'Georgia', serif;
+            color: #6f4e37;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .event h3 a {
+            text-decoration: none;
+            color: #6f4e37;
+            transition: color 0.3s;
+        }
+
+        .event h3 a:hover {
+            color: #a67c52;
+        }
+
+        .event p {
+            color: #4b3621;
+            transition: color 0.3s;
+        }
+
+        .future {
+            background: linear-gradient(135deg, #a67c52, #d3b48f);
+            padding: 40px 20px;
+            color: #fff;
+            text-align: center;
+            border-radius: 12px;
+            margin-top: 60px;
+            transition: background 0.3s;
+        }
+
+        .future h2 {
+            font-family: 'Georgia', serif;
+            font-size: 2.4rem;
+            margin-bottom: 20px;
+        }
+
+        .future p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        footer {
+            background-color: #6f4e37;
+            color: #f0d9b5;
+            text-align: center;
+            padding: 15px 10px;
+            margin-top: 60px;
+            font-size: 0.9rem;
+            border-radius: 0 0 12px 12px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        @media(max-width: 768px) {
+            .timeline::before {
+                left: 8px;
+            }
+
+            .event {
+                width: 90%;
+                left: 20px !important;
+                margin-left: 30px;
+            }
+
+            .event::after {
+                left: -28px !important;
+            }
+
+            /* Ajustar posição do switch em telas pequenas */
+            .theme-switch-wrapper {
+                top: 15px;
+                right: 15px;
+            }
+        }
+
+        /* ESTILO CARROSSEL INTERNO */
+        .carousel-container {
+            width: 100%;
+            height: 200px;
+            margin-top: 15px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .carousel-images {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+        }
+
+        .carousel-images img {
+            min-width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Botões do carrossel - aparecem só ao passar o mouse */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(166, 124, 82, 0.7);
+            border: none;
+            color: white;
+            font-size: 24px;
+            padding: 6px 12px;
+            cursor: pointer;
+            border-radius: 50%;
+            z-index: 10;
+            transition: background 0.3s, opacity 0.3s;
+            opacity: 0;
+            /* invisível inicialmente */
+        }
+
+        .carousel-container:hover .carousel-btn {
+            opacity: 1;
+            /* aparece ao passar o mouse */
+        }
+
+        .carousel-btn:hover {
+            background-color: rgba(166, 124, 82, 0.9);
+        }
+
+        .carousel-btn.prev {
+            left: 10px;
+        }
+
+        .carousel-btn.next {
+            right: 10px;
+        }
+
+        /* ESTILO MASCOTE */
+        .mascote {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 160px;
+            animation: flutuar 3s ease-in-out infinite;
+            z-index: 1000;
+        }
+
+        .mascote img {
+            width: 100%;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .mascote img:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes flutuar {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .fala {
+            position: fixed;
+            bottom: 200px;
+            right: 200px;
+            background: #fffbea;
+            border: 2px solid #d1b76b;
+            border-radius: 15px;
+            padding: 10px 15px;
+            max-width: 220px;
+            font-size: 14px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.4s ease;
+            z-index: 999;
+        }
+
+        .fala.visivel {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* --- ESTILO TEMA ESCURO --- */
+        .dark-mode {
+            background-color: #2c2c2c;
+            color: #f0efe9;
+        }
+
+        .dark-mode header {
+            background: linear-gradient(90deg, #1e1e1e, #333333);
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .dark-mode nav a {
+            color: #aaaaaa;
+        }
+
+        .dark-mode nav a:hover {
+            color: #fff;
+        }
+
+        .dark-mode .intro p {
+            color: #cccccc;
+        }
+
+        .dark-mode .timeline::before {
+            background: #555555;
+        }
+
+        .dark-mode .event {
+            background: #3a3a3a;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .dark-mode .event::after {
+            background: #666666;
+            box-shadow: 0 0 0 4px #2c2c2c;
+        }
+
+        .dark-mode .event time,
+        .dark-mode .event h3,
+        .dark-mode .event h3 a {
+            color: #d1b76b;
+        }
+
+        .dark-mode .event h3 a:hover {
+            color: #f0efe9;
+        }
+
+        .dark-mode .event p {
+            color: #f0efe9;
+        }
+
+        .dark-mode .future {
+            background: linear-gradient(135deg, #1e1e1e, #3a3a3a);
+        }
+
+        .dark-mode footer {
+            background-color: #1e1e1e;
+            color: #aaaaaa;
+        }
+
+        .dark-mode .carousel-btn {
+            background-color: rgba(60, 60, 60, 0.7);
+        }
+
+        .dark-mode .carousel-btn:hover {
+            background-color: rgba(60, 60, 60, 0.9);
+        }
+
+        .dark-mode .fala {
+            background: #3a3a3a;
+            border: 2px solid #666666;
+            color: #f0efe9;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Do Café ao Futuro</h1>
+        <nav>
+            <a href="#intro">Início</a>
+            <a href="#timeline">Linha do Tempo</a>
+            <a href="#future">Futuro</a>
+            <a href="sobre-nos.html">Sobre Nós</a>
+        </nav>
+        <div class="theme-switch-wrapper">
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" />
+                <span class="slider"></span>
+            </label>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro" id="intro">
+            <h2>Da colônia ao gigante econômico</h2>
+            <p>O café foi um dos primeiros marcos da economia brasileira, impulsionando o crescimento do país. Desde
+                então, o
+                Brasil evoluiu e se diversificou, tornando-se uma das maiores economias do mundo. Explore a linha do
+                tempo para
+                entender essa trajetória.</p>
+        </section>
+
+        <section class="timeline" id="timeline" aria-label="Linha do tempo dos ciclos econômicos">
+            <div class="event event-left">
+                <time>1500 - 1530</time>
+                <h3><a href="pau-brasil.html">Ciclo do Pau-Brasil</a></h3>
+                <p>Primeira atividade econômica explorada no Brasil, baseada na extração e exportação do pau-brasil.</p>
+                <div class="carousel-container">
+                    <div class="carousel-images">
+                        <img src="https://i.ytimg.com/vi/6s4y9lc5Qdo/maxresdefault.jpg"
+                            alt="Ilustração de extração do Pau-Brasil" />
+                        <img src="https://conhecimentocientifico.r7.com/wp-content/uploads/2018/11/e1.jpg"
+                            alt="Madeira de Pau-Brasil" />
+                        <img src="https://conhecimentocientifico.r7.com/wp-content/uploads/2018/11/e2.jpg"
+                            alt="Mapa do Brasil colônia" />
+                    </div>
+                    <button class="carousel-btn prev">&#10094;</button>
+                    <button class="carousel-btn next">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="event event-right">
+                <time>1530 - 1700</time>
+                <h3><a href="cana.html">Ciclo da Cana-de-Açúcar</a></h3>
+                <p>A cana-de-açúcar foi a base da economia colonial, gerando riqueza e o uso intenso de mão de obra
+                    escravizada.</p>
+                <div class="carousel-container">
+                    <div class="carousel-images">
+                        <img src="https://conhecimentocientifico.r7.com/wp-content/uploads/2018/11/voce-sabia-que-a-economia-acucareira-financiou-a-colonizacao-brasileira.jpg"
+                            alt="Cana-de-açúcar" />
+                        <img src="https://escolaeducacao.com.br/wp-content/uploads/2018/08/ciclo-d-a%C3%A7ucar.jpg"
+                            alt="Engenho de açúcar" />
+                        <img src="https://turismo.b-cdn.net/wp-content/uploads/2014/05/Engenhos.jpg"
+                            alt="Mapa do Brasil colonial" />
+                    </div>
+                    <button class="carousel-btn prev">&#10094;</button>
+                    <button class="carousel-btn next">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="event event-left">
+                <time>1700 - 1780</time>
+                <h3><a href="mineracao.html">Ciclo da Mineração</a></h3>
+                <p>A descoberta de ouro e diamantes impulsionou a economia e transformou a região de Minas Gerais.</p>
+                <div class="carousel-container">
+                    <div class="carousel-images">
+                        <img src="https://files.cursoenemgratuito.com.br/uploads/2020/07/Ciclo-do-ouro.jpg"
+                            alt="Mineração" />
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiYSlmDrgRBrykWyUOSzEQQ6LFQ0_pW3gdb5PFGx84tVf2AMwO4Y0ogBNwKhoLAkKbKwHQ3BWVMzt9pCdven137YohCwTN2IhWpLI3s5_HsWQCrES7FpcgmuvWkfYGbGo46mXaRMmYf0i0/s1600/quadro_Les_laveurs_de_diamants_por_pinacoteca_municipal_sp.gif"
+                            alt="Diamantes" />
+                        <img src="https://static.wixstatic.com/media/33944b_476e6a53176f40e28aec4bb36cc44b31~mv2.jpg/v1/fill/w_298,h_420,al_c,lg_1,q_80/33944b_476e6a53176f40e28aec4bb36cc44b31~mv2.jpg"
+                            alt="Mapa de Minas Gerais" />
+                    </div>
+                    <button class="carousel-btn prev">&#10094;</button>
+                    <button class="carousel-btn next">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="event event-right">
+                <time>1800 - 1930</time>
+                <h3><a href="cafe.html">Ciclo do Café</a></h3>
+                <p>O café se torna o principal motor econômico, moldando a sociedade e a política do país.</p>
+                <div class="carousel-container">
+                    <div class="carousel-images">
+                        <img src="https://s4.static.brasilescola.uol.com.br/be/2024/02/escravos-fazenda-cafe.jpg"
+                            alt="Fazenda de café" />
+                        <img src="https://www.historiadetudo.com/wp-content/uploads/2015/03/ciclo-cafe.png"
+                            alt="Produção de café" />
+                        <img src="https://noticiasconcursos.com.br/wp-content/uploads/2021/03/noticiasconcursos.com.br-o-ciclo-do-cafe-o-cafe-na-economia-brasileira-ciclo-de-cafe.jpeg"
+                            alt="Mapa do café" />
+                    </div>
+                    <button class="carousel-btn prev">&#10094;</button>
+                    <button class="carousel-btn next">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="event event-left">
+                <time>1879 - 1912</time>
+                <h3><a href="borracha.html">Ciclo da Borracha</a></h3>
+                <p>A extração da borracha impulsionou a economia amazônica e o crescimento de cidades como Manaus e
+                    Belém.</p>
+                <div class="carousel-container">
+                    <div class="carousel-images">
+                        <img src="https://s5.static.brasilescola.uol.com.br/be/2023/01/tigela-coletando-o-latex-de-uma-arvore-como-representacao-do-ciclo-da-borracha.jpg"
+                            alt="Coleta de látex" />
+                        <img src="https://portal.sescsp.org.br/files/artigo/9c5aea59-24db-4792-960b-5298f56ec426.jpg"
+                            alt="Indústria da borracha" />
+                        <img src="https://conhecimentocientifico.r7.com/wp-content/uploads/2018/11/o-ciclo-da-borracha-levou-prosperidade-para-o-norte-do-brasil.jpg"
+                            alt="Mapa Amazônico" />
+                    </div>
+                    <button class="carousel-btn prev">&#10094;</button>
+                    <button class="carousel-btn next">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="event event-right">
+                <time>1930 - 1960</time>
+                <h3><a href="industrializacao.html">Industrialização e Modernização</a></h3>
+                <p>O Brasil investe em indústrias e infraestrutura, reduzindo a dependência agrícola e criando as bases
+                    da economia moderna.</p>
+                <div class="carousel-container">
+                    <div class="carousel-images">
+                        <img src="https://static.todamateria.com.br/upload/56/fa/56fad240cc449-industrializacao-no-brasil.jpg"
+                            alt="Industrialização" />
+                        <img src="https://static.todamateria.com.br/upload/in/du/industrializacao-no-brasil-og.jpg"
+                            alt="Indústrias brasileiras" />
+                        <img src="https://quizizz.com/media/resource/gs/quizizz-media/quizzes/4af613d9-c478-4462-a95c-8dbb8db45178"
+                            alt="Infraestrutura" />
+                    </div>
+                    <button class="carousel-btn prev">&#10094;</button>
+                    <button class="carousel-btn next">&#10095;</button>
+                </div>
+            </div>
+
+            <div class="event event-left">
+                <time>1980 - Hoje</time>
+                <h3><a href="contemporanea.html">Economia Contemporânea</a></h3>
+                <p>Economia diversificada e globalizada, com destaque para o agronegócio, a indústria e os serviços.</p>
+                <div class="carousel-container">
+                    <div class="carousel-images">
+                        <img src="https://alavoura.com.br/wp-content/uploads/2019/10/agropecuaria.jpg"
+                            alt="Economia Contemporânea" />
+                        <img src="https://chb.com.br/storage/blog/199375.jpg" alt="Mercado atual" />
+                        <img src="https://static.todamateria.com.br/upload/ag/ro/agropecuaria-no-brasil-og.jpg?class=ogImageWide"
+                            alt="Setores da economia" />
+                    </div>
+                    <button class="carousel-btn prev">&#10094;</button>
+                    <button class="carousel-btn next">&#10095;</button>
+                </div>
+            </div>
+
+
+        </section>
+
+        <section class="future" id="future">
+            <h2>O Futuro Econômico do Brasil</h2>
+            <p>Inovação, sustentabilidade e inclusão social são pilares para o crescimento econômico das próximas
+                décadas.
+                Investimentos em tecnologia, energia limpa e educação serão fundamentais para um futuro próspero e
+                justo.</p>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2025 Do Café ao Futuro - Todos os direitos reservados
+    </footer>
+
+    <div class="mascote" onclick="falarMascote()">
+        <img src="mascote.png" alt="Mascote do Café">
+    </div>
+
+    <div id="balão" class="fala"></div>
+
+    <script>
+        const mensagens = [
+            "Olá! ☕ Bem-vindo ao projeto Do Café ao Futuro!",
+            "Curioso? Explore o site e descubra nossa história!",
+            "O futuro é como o café: quanto mais energia, melhor!",
+        ];
+
+        function falarMascote() {
+            const balão = document.getElementById("balão");
+            const frase = mensagens[Math.floor(Math.random() * mensagens.length)];
+            balão.textContent = frase;
+            balão.classList.add("visivel");
+
+            setTimeout(() => {
+                balão.classList.remove("visivel");
+            }, 4000);
+        }
+
+        // CARROSSEL AUTOMÁTICO + BOTÕES
+        document.querySelectorAll('.carousel-container').forEach(container => {
+            const track = container.querySelector('.carousel-images');
+            const imgs = track.querySelectorAll('img');
+            let idx = 0;
+            // ALTERAÇÃO AQUI: Tempo de 3000ms (3s) para 7000ms (7s)
+            let interval = setInterval(nextSlide, 7000); 
+
+            function update() {
+                track.style.transform = `translateX(-${idx * 100}%)`;
+            }
+
+            function nextSlide() {
+                idx = (idx + 1) % imgs.length;
+                update();
+            }
+
+            function prevSlide() {
+                idx = (idx - 1 + imgs.length) % imgs.length;
+                update();
+            }
+
+            container.querySelector('.next').addEventListener('click', () => {
+                nextSlide();
+                resetInterval();
+            });
+
+            container.querySelector('.prev').addEventListener('click', () => {
+                prevSlide();
+                resetInterval();
+            });
+
+            function resetInterval() {
+                clearInterval(interval);
+                interval = setInterval(nextSlide, 7000); // ALTERAÇÃO AQUI TAMBÉM
+            }
+        });
+
+        // LÓGICA DE TEMA CLARO/ESCURO (com Toggle Switch)
+        const themeToggleCheckbox = document.getElementById('checkbox');
+        const body = document.body;
+
+        function applyTheme(isDarkMode) {
+            if (isDarkMode) {
+                body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+                themeToggleCheckbox.checked = true; // Marca o checkbox
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+                themeToggleCheckbox.checked = false; // Desmarca o checkbox
+            }
+        }
+
+        // 1. Carregar a preferência do tema ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                applyTheme(true);
+            } else {
+                applyTheme(false);
+            }
+        });
+
+        // 2. Alternar tema ao clicar no checkbox (toggle switch)
+        themeToggleCheckbox.addEventListener('change', () => {
+            applyTheme(themeToggleCheckbox.checked);
+        });
+    </script>
+</body>
+
+</html>
